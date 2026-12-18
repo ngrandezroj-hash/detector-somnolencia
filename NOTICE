@@ -1,0 +1,37 @@
+Driver Drowsiness Detector
+Copyright (c) 2026 The driver-drowsiness contributors
+
+Este proyecto es una implementación independiente. No contiene código copiado
+del repositorio de referencia `DrivingDrowsyDetector`; de él solo se han
+reutilizado conceptos y fórmulas publicadas en la literatura científica.
+
+Dependencias de terceros
+------------------------
+- OpenCV (opencv-python) — Apache License 2.0
+  https://github.com/opencv/opencv
+- MediaPipe — Apache License 2.0 (incluye el modelo FaceMesh)
+  https://github.com/google-ai-edge/mediapipe
+  La geometría de referencia para la pose de cabeza proviene de
+  `mediapipe/modules/face_geometry/data/canonical_face_model.obj`.
+- face_landmarker.task — modelo de MediaPipe FaceLandmarker (Apache License 2.0),
+  descargado desde los servidores oficiales de MediaPipe; no se versiona en Git.
+- NumPy — BSD 3-Clause License
+  https://numpy.org
+- PyYAML — MIT License
+  https://pyyaml.org
+
+Referencias científicas de los algoritmos
+-----------------------------------------
+- Eye Aspect Ratio (EAR) y detección de parpadeo:
+  T. Soukupová y J. Čech, "Real-Time Eye Blink Detection Using Facial
+  Landmarks", 21st Computer Vision Winter Workshop, 2016.
+- PERCLOS:
+  W. W. Wierwille et al., "Research on vehicle-based driver status/performance
+  monitoring", NHTSA, 1994.
+  D. F. Dinges y R. Grace, "PERCLOS: A valid psychophysiological measure of
+  alertness as assessed by psychomotor vigilance", NHTSA, 1998.
+- Índices de landmarks faciales:
+  Documentación pública de MediaPipe FaceMesh.
+
+Los nombres de productos y marcas mencionados pertenecen a sus respectivos
+titulares.

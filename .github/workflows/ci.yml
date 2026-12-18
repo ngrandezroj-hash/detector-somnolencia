@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 libegl1 libgles2
+
+      - name: Install project
+        run: pip install -e ".[dev]"
+
+      - name: Download face model
+        run: python scripts/download_model.py
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Type check
+        run: mypy src app
+
+      - name: Tests
+        run: pytest --cov=drowsiness --cov=app --cov-report=term-missing

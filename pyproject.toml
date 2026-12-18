@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driver-drowsiness"
+version = "0.4.0"
+description = "Detección experimental de somnolencia en conductores mediante visión computacional"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+authors = [{ name = "The driver-drowsiness contributors" }]
+keywords = [
+    "drowsiness",
+    "computer-vision",
+    "mediapipe",
+    "opencv",
+    "ear",
+    "perclos",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "numpy>=1.26,<2",
+    "opencv-python>=4.10,<5",
+    "mediapipe>=0.10.15,<2",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+driver-drowsiness = "app.main:main"
+
+[tool.setuptools]
+packages = ["drowsiness", "app"]
+package-dir = { "" = "src", "app" = "app" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["cv2", "mediapipe", "mediapipe.*", "yaml"]
+ignore_missing_imports = true

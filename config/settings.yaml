@@ -1,0 +1,64 @@
+# Parámetros del sistema
+#
+# Este archivo centraliza la configuración de la aplicación. Todos los valores
+# son iniciales y deben validarse experimentalmente; no son umbrales médicos
+# universales. Las unidades se indican entre paréntesis.
+#
+# Precedencia: variables de entorno > archivo indicado > ./config/settings.yaml
+#              > valores por defecto del código.
+
+camera:
+  index: 0          # índice de dispositivo de OpenCV
+  width: 1280       # píxeles
+  height: 720       # píxeles
+  fps: 30           # FPS solicitados a la cámara (orientativo)
+  mirror: true      # efecto espejo, natural para el conductor
+
+detection:
+  model_path: models/face_landmarker.task  # ruta relativa a la raíz del proyecto
+  ear_threshold: 0.21                # EAR (0-1) solo si adaptive está desactivado y no hay calibración
+  eye_closure_seconds: 2.0           # cierre continuo que se considera somnolencia (s)
+  perclos_window_seconds: 60.0       # ventana deslizante de PERCLOS (s)
+  perclos_min_history_seconds: 5.0   # historia mínima antes de usar PERCLOS (s)
+  perclos_warning_threshold: 0.20    # PERCLOS de aviso, fracción 0-1
+  perclos_drowsy_threshold: 0.35     # PERCLOS de somnolencia, fracción 0-1
+  mar_threshold: 0.60                # MAR de bostezo (0-1)
+  yawn_min_seconds: 0.5              # duración mínima de un bostezo (s)
+  head_down_seconds: 1.5             # cabeceo sostenido hacia abajo para avisar (s)
+  distraction_seconds: 2.0           # cabeza girada (|yaw| >= yaw_warning_deg) para alertar (s)
+  unknown_grace_seconds: 3.0         # pérdida de rostro tolerada antes de UNKNOWN (s)
+  recovery_seconds: 4.0              # tiempo para bajar de estado tras mejorar (s)
+  # Adaptación automática: aprende tus ojos abiertos mirándote, sin pasos ni
+  # pitidos, y sigue ajustándose. Umbral = ratio × percentil del EAR reciente.
+  adaptive:
+    enabled: true
+    warmup_seconds: 15.0             # rostro visible necesario antes de evaluar los ojos (s)
+    window_seconds: 60.0             # ventana del nivel de ojos abiertos (s)
+    ratio: 0.60                      # umbral como fracción del nivel de ojos abiertos
+    percentile: 80.0                 # percentil del EAR que representa "ojos abiertos"
+  # Calibración guiada opcional (tecla c). Si se acepta, fija el umbral y
+  # sustituye a la adaptación automática hasta pulsar r.
+  calibration:
+    enabled: true
+    auto_start: false                # true: abre el panel guiado con el primer rostro
+    open_seconds: 4.0                # duración de la fase de ojos abiertos (s)
+    closed_seconds: 3.0              # duración de la fase de ojos cerrados (s)
+    neutral_seconds: 3.0             # duración de la fase de cabeza neutra (s)
+
+head_pose:
+  enabled: true                      # reglas de cabeceo (head_down) y distracción
+  pitch_warning_deg: 25.0            # inclinación hacia abajo (grados)
+  yaw_warning_deg: 35.0              # giro lateral a izquierda o derecha (grados)
+  # Tras aprender la postura habitual (o calibrar), si la cabeza se aparta de
+  # ella más de esto, los ojos no se evalúan: el EAR cambia con el ángulo.
+  eye_max_yaw_deg: 20.0              # giro lateral máximo para evaluar los ojos (grados)
+  eye_max_pitch_deg: 15.0            # inclinación máxima, arriba o abajo (grados)
+
+alerts:
+  enabled: true
+  sound_enabled: true
+  cooldown_seconds: 3.0              # mínimo entre alertas sonoras (s)
+
+session:
+  log_events: true                   # escribe eventos JSONL y resumen CSV
+  output_dir: sessions               # carpeta de salida (relativa al cwd)
